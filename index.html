@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포스기 연습</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap"><div id="screen">
+
+<div id="hdr">
+  <div class="t big">매출등록</div>
+  <div class="t" style="left:165px;top:12px">명지대 파리바게뜨</div>
+  <div class="t" style="left:280px;top:12px;display:none"></div>
+  <div class="t" style="left:318px;top:12px">POS 01</div>
+  <div class="t" style="left:400px;top:12px">00084</div>
+  <div class="t" style="left:480px;top:12px">매니저</div>
+  <div class="t gm" style="left:546px;top:10px">가맹대표</div>
+  <div class="t" id="date" style="left:668px;top:12px">2024-06-22(토)</div>
+  <div class="t" style="left:340px;top:42px;font-size:15px">[해피오더] 신규(00)/배달접수(00)</div>
+  <div class="t" style="left:608px;top:42px;font-size:15px">당월:0점</div>
+  <div class="dot"></div>
+  <div class="t ops">업무<br>조회</div>
+  <div class="t web">🌐 WEB</div>
+</div>
+
+<div id="tabs"></div>
+
+<div id="guide">
+  <div id="bubble">고객응대 필수 멘트 6가지는 꼭 안내 해주세요!</div>
+  <svg width="100" height="72" viewBox="0 0 100 72">
+    <path d="M18 72 Q20 56 36 53 L64 53 Q80 56 82 72 Z" fill="#355a9a" stroke="#222" stroke-width="2"/>
+    <path d="M38 55 L62 55 L64 72 L36 72 Z" fill="#fff" stroke="#222" stroke-width="2"/>
+    <path d="M42 53 L50 61 L58 53 Z" fill="#e0232a" stroke="#222" stroke-width="1.5"/>
+    <circle cx="50" cy="40" r="14" fill="#f6d7b8" stroke="#222" stroke-width="2"/>
+    <path d="M30 25 Q21 23 23 14 Q25 6 35 8 Q39 0 50 3 Q61 0 65 8 Q75 6 77 14 Q79 23 70 25 Z" fill="#fff" stroke="#222" stroke-width="2"/>
+    <rect x="32" y="23" width="36" height="7" rx="2" fill="#fff" stroke="#222" stroke-width="2"/>
+    <circle cx="44" cy="40" r="1.9" fill="#222"/><circle cx="56" cy="40" r="1.9" fill="#222"/>
+    <circle cx="39" cy="45" r="3" fill="#f4a3a3" opacity=".8"/><circle cx="61" cy="45" r="3" fill="#f4a3a3" opacity=".8"/>
+    <path d="M44 46 Q50 52 56 46" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <div id="arrow"></div>
+  <div class="in">IN</div>
+  <div class="st" style="top:96px"><span class="n">1</span><span class="k">입점</span>[맞이인사]</div>
+  <div class="st" style="top:136px"><span class="n">2</span><span class="k">주문</span>[봉투 유상 구매]</div>
+  <div class="st" style="top:176px"><span class="n">3</span><span class="k">결제</span>[해피앱 소지여부]</div>
+  <div class="st" style="top:216px"><span class="n">4</span><span class="k">결제</span>[총 금액 안내]</div>
+  <div class="st" style="top:256px"><span class="n">5</span><span class="k">결제</span>[(현금) 영수증 여부]</div>
+  <div class="st" style="top:296px"><span class="n">6</span><span class="k">퇴점</span>[감사인사]</div>
+  <div id="quotes">
+    <div style="top:4px">"안녕하세요"</div>
+    <div style="top:46px">"봉투 <u>00원</u> 인데, 필요하세요?"</div>
+    <div style="top:88px">"<span class="red">해피앱</span>이나 제휴카드 있으세요?"</div>
+    <div style="top:130px">"총 000원 입니다"</div>
+    <div style="top:170px;font-size:16px;line-height:18px">"(현금) <u>영수증</u> 필요하세요?"<br><small>&nbsp;&nbsp;(스마트 영수증 발급 되었습니다)</small></div>
+    <div style="top:230px">"감사합니다. 맛있게 드세요"</div>
+  </div>
+</div>
+
+<div id="grid"></div>
+
+<div id="info">
+  <div class="r" style="top:10px"><span>수량/총금액</span><span class="v" id="tot">0개 &nbsp;0원</span></div>
+  <div class="r" style="top:42px"><span>할인금액</span><span class="v" id="dis">0원</span></div>
+  <div class="r" style="top:72px"><span>받은금액</span><span class="v" id="rec">0원</span></div>
+  <div class="r big" style="top:100px"><span>거스름돈</span><span id="chg">0원</span></div>
+</div>
+<div id="fn1">
+  <div class="fb" data-f="x">반품</div><div class="fb" data-f="x">재발행</div><div class="fb" data-f="x">충전/판매</div><div class="fb" data-f="x">판매LOSS</div>
+  <div class="fb" data-f="x">[관리]조회</div><div class="fb" data-f="x">해피포인트<br>추후적립</div><div class="fb" data-f="x">제휴 카드<br>취소</div><div class="fb" data-f="x">판매종료</div>
+</div>
+
+<div id="kp">
+  <div id="inp"></div>
+  <div class="k pm" data-k="+">+</div><div class="k pm" data-k="-">-</div><div class="k s" data-f="qty">수량</div><div class="k s" data-f="x" style="grid-row:span 1">제품<br>검색</div>
+  <div class="k" data-k="7">7</div><div class="k" data-k="8">8</div><div class="k" data-k="9">9</div>
+  <div class="k back" data-f="bs"><b>←</b>지움</div>
+  <div class="k" data-k="4">4</div><div class="k" data-k="5">5</div><div class="k" data-k="6">6</div>
+  <div class="k" data-k="1">1</div><div class="k" data-k="2">2</div><div class="k" data-k="3">3</div>
+  <div class="k enter" data-f="enter">ENTER</div>
+  <div class="k" data-k="0">0</div><div class="k" data-k="00">00</div><div class="k" data-k=".">.</div>
+</div>
+
+<div id="right">
+  <div class="pay" data-f="pay">결제</div>
+  <div class="rb cash" data-f="cash">현금</div>
+  <div class="rb card" data-f="card">신용카드</div>
+  <div class="rb" data-f="x" style="grid-row:3">보류</div>
+  <div class="rb" data-f="x" style="grid-row:3">직전영수<br>증발행</div>
+  <div class="rb" data-f="disc" style="grid-row:3">할인</div>
+  <div class="rb" data-f="x" style="grid-row:3">환전</div>
+  <div class="rb" data-f="x" style="grid-row:4">부가메뉴</div>
+  <div class="rb" data-f="x" style="grid-row:4">판매기타</div>
+  <div class="rb" data-f="undo" style="grid-row:4">지정취소</div>
+  <div class="rb" data-f="clear" style="grid-row:4">전체취소</div>
+</div>
+
+<div id="status">
+  <span style="left:14px">1.0.24.17</span>
+  <span id="clock" style="left:192px"></span>
+  <span id="startBtn" onclick="startOrder()">▶ 랜덤 주문 연습</span>
+  <span id="timer"></span>
+  <span style="left:700px">VER:2024061300001</span>
+  <span style="left:810px">MST:20240622072800</span>
+</div>
+
+<div id="ticket"></div>
+<div id="toast"></div>
+<div id="result"><div class="box" id="rbox"></div></div>
+</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
